@@ -1,0 +1,280 @@
+/* ── CSS Variables / Themes ── */
+:root {
+  --bg:        #000000;
+  --surface:   #000000;
+  --border:    #111111;
+  --text:      #ffffff;
+  --muted:     #555555;
+  --primary:   #6c63ff;
+  --secondary: #0a0a0a;
+  --accent:    #00c9a7;
+  --danger:    #ff4d6d;
+  --radius:    14px;
+  --shadow:    none;
+  --transition: .25s ease;
+}
+
+[data-theme="light"] {
+  --bg:      #f0f0f8;
+  --surface: #ffffff;
+  --border:  #d0d0e0;
+  --text:    #1a1a2e;
+  --muted:   #7a7a9a;
+  --secondary: #e0e0f0;
+  --shadow:  0 8px 32px rgba(0,0,0,.12);
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { height: 100%; overflow: hidden; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #000000;
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ── Container ── */
+.container {
+  background: var(--surface);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  transition: background var(--transition);
+}
+
+/* ── Header ── */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  padding: 1rem 1.5rem 0;
+}
+
+header h1 { display: none; }
+
+.icon-btn {
+  background: var(--secondary);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icon-btn:hover { transform: rotate(20deg) scale(1.1); }
+
+/* ── Time Display ── */
+.display {
+  text-align: center;
+  font-size: clamp(3.5rem, 18vw, 14rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  line-height: 1;
+  color: #ffffff;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0 2vw;
+}
+
+.sep {
+  color: #222;
+  margin: 0 .04em;
+}
+
+.ms-sep { font-size: .6em; }
+
+#milliseconds {
+  font-size: .55em;
+  color: #555;
+  vertical-align: baseline;
+}
+
+/* ── Day & Clock ── */
+.datetime {
+  display: flex;
+  align-items: center;
+  gap: .6em;
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  font-weight: 500;
+  color: #aaaaaa;
+  letter-spacing: .06em;
+  padding-bottom: .5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dt-sep { color: #222; }
+
+/* ── Controls ── */
+.controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+  width: 100%;
+  max-width: 640px;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.btn {
+  padding: .85rem 1rem;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity var(--transition), transform .1s, box-shadow var(--transition);
+  letter-spacing: .03em;
+}
+
+.btn:active:not(:disabled) { transform: scale(.96); }
+
+.btn:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.btn.primary,
+.btn.secondary,
+.btn.accent,
+.btn.danger {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+}
+
+.btn:not(:disabled):hover {
+  background: #e0e0e0;
+}
+
+.btn.active {
+  background: #ffe600;
+  color: #000000;
+}
+
+/* ── Lap Section ── */
+.lap-section {
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  width: 100%;
+  max-width: 640px;
+  padding: 0 1.5rem 1.5rem;
+  max-height: 30vh;
+}
+.lap-section[hidden] { display: none; }
+
+.lap-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: .85rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.badge {
+  background: var(--primary);
+  color: #fff;
+  border-radius: 999px;
+  padding: .1em .55em;
+  font-size: .75rem;
+  margin-left: .4em;
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: .8rem;
+  font-weight: 600;
+  cursor: pointer;
+  opacity: .8;
+  transition: opacity var(--transition);
+}
+.text-btn:hover { opacity: 1; }
+
+#lapList {
+  list-style: none;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding-right: .25rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+#lapList::-webkit-scrollbar { width: 4px; }
+#lapList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ── Lap Item ── */
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: .55rem .9rem;
+  font-size: .88rem;
+  animation: slideIn .2s ease;
+  transition: background var(--transition);
+}
+
+.lap-item:first-child {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--bg));
+}
+
+.lap-num  { color: var(--muted); font-weight: 600; min-width: 3.5em; }
+.lap-time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.lap-delta { color: var(--muted); font-size: .8rem; }
+
+/* ── Animations ── */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Running pulse on display ── */
+.display.running #seconds {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .7; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .controls { grid-template-columns: repeat(2, 1fr); max-width: 100%; padding: 1rem; }
+  .lap-section { padding: 0 1rem 1rem; max-height: 25vh; }
+}

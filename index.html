@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stopwatch</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header>
+        <h1>Stopwatch</h1>
+        <button id="themeToggle" class="icon-btn" title="Toggle theme (T)">🌙</button>
+      </header>
+
+      <!-- Time Display -->
+      <div class="display">
+        <span id="hours">00</span><span class="sep">:</span>
+        <span id="minutes">00</span><span class="sep">:</span>
+        <span id="seconds">00</span><span class="sep ms-sep">.</span>
+        <span id="milliseconds">00</span>
+      </div>
+
+      <!-- Date -->
+      <div class="datetime">
+        <span id="clockDay"></span>
+        <span class="dt-sep">·</span>
+        <span id="clockDate"></span>
+      </div>
+
+      <!-- Controls -->
+      <div class="controls">
+        <button id="startBtn"  class="btn primary"   title="Start (Space)">Start</button>
+        <button id="pauseBtn"  class="btn secondary" title="Pause (Space)" disabled>Pause</button>
+        <button id="lapBtn"    class="btn accent"    title="Lap (L)"       disabled>Lap</button>
+        <button id="resetBtn"  class="btn danger"    title="Reset (R)"     disabled>Reset</button>
+      </div>
+
+      <!-- Lap List -->
+      <section class="lap-section" id="lapSection" hidden>
+        <div class="lap-header">
+          <span>Laps <span id="lapCount" class="badge">0</span></span>
+          <button id="clearLaps" class="text-btn">Clear</button>
+        </div>
+        <ul id="lapList"></ul>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
